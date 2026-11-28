@@ -106,25 +106,25 @@ test('mobile-only feature', async ({ page }) => {
 
 
     
- test.only("Sample Test 10", async ({ page }) => {
+//  test.only("Sample Test 10", async ({ page }) => {
 
-        test.slow()
+//         test.slow()
 
-        await page.goto("https://www.google.com");
+//         await page.goto("https://www.google.com");
 
-        await expect(page).toHaveTitle(/Google/);
-    })
+//         await expect(page).toHaveTitle(/Google/);
+//     })
 
-test.only("Sample Test 11", async ({ page }) => {
+// test.only("Sample Test 11", async ({ page }) => {
 
-        test.slow()
+//         test.slow()
 
-        await page.goto("https://www.google.com");
+//         await page.goto("https://www.google.com");
 
-        await expect(page).toHaveTitle(/Google/);
-    })
+//         await expect(page).toHaveTitle(/Google/);
+//     })
 
-
+//Important to comment above two only test cases - else they'll only run.. rest not
 
 
 ///*************************************************** */
