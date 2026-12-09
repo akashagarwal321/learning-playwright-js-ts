@@ -14,8 +14,8 @@ test("testing modifiers with clicks",async ({page,context})=>{
 
     await expect(newPage).toHaveURL(/about\.google/);
 
+
     
-    
-    await page.pause();
+   // await page.pause();
 })
 
