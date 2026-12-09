@@ -13,8 +13,12 @@ test("Click interactions", async ({page}) => {
     await username.fill("standard_user");
     await password.fill("secret_sauce");
 
+
+
     //click()
-    await btnLogin.click();
+    //await btnLogin.click();
+
+    await btnLogin.click({position:{x:30, y:30}}); //click on a position
 
     await page.waitForURL(/inventory.html/);
 
@@ -58,5 +62,24 @@ test("Click interactions", async ({page}) => {
 
     await expect(page.locator("#interact-hover-status")).toHaveText(/Hovered: Yes/)
 
+
+
+    //click and hold
+    const btnPressAndHold = page.locator("#interact-hold-btn");
+
+    btnPressAndHold.click({delay:2000});
+
+    await expect(page.locator('#interact-hold-status')).toHaveText(/Completed/);
+
+    //drag and drop
+
+    const divDragme = page.locator("#interact-drag-item");
+    const divDropZone = page.locator("#interact-drop-zone");
+
+    //await page.dragAndDrop("#interact-drag-item","#interact-drop-zone"); --one way using page
+
+    await divDragme.dragTo(divDropZone);
+
+    await expect(divDropZone).toHaveText(/Dropped successfully$/);
 
 })
