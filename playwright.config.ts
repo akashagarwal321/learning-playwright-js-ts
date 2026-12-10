@@ -33,7 +33,10 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    headless:false
+    headless:false,
+    actionTimeout:10000,
+    navigationTimeout:20000,
+  
     //launchOptions:{slowMo:1000},
     //viewport:null
   },
