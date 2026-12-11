@@ -53,5 +53,27 @@ test("custom dropdowns - autosuggest", async ({page})=>{
 test("Multiselect dropdown", async ({page}) => {
 
     await page.goto("https://demoqa.com/select-menu");
+
+    const dropdownMain = page.locator("//b[text()='Multiselect drop down']/parent::*/following-sibling::*/div[contains(@class,'control')]");
+    const dropdownListbox = page.locator("//b[text()='Multiselect drop down']/parent::*/following-sibling::*/div[contains(@class,'menu')]");
+
+
+    //clicking options
+
+    await dropdownMain.click();
+   
+    await dropdownListbox.getByText("Green").click();
+    await dropdownListbox.getByText("Red").click();
+    await dropdownListbox.getByText("Blue").click();
+
+
+    await dropdownMain.click();
+
+
+    await dropdownMain.getByRole("button",{name:/remove green/i}).click();
+    await dropdownMain.getByRole("button",{name:/Blue/}).click();
+    await dropdownMain.getByRole("button",{name:"red"}).click();
+
+    //await page.pause();
     
 })
