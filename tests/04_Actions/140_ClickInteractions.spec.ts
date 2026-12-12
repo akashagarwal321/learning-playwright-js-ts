@@ -83,3 +83,32 @@ test("Click interactions", async ({page}) => {
     await expect(divDropZone).toHaveText(/Dropped successfully$/);
 
 })
+
+
+test("force clicks", async ({page}) => {
+
+    await page.goto("https://the-internet.herokuapp.com/entry_ad?utm_source=chatgpt.com");
+
+    const link = page.getByRole("link",{name:"Sauce Labs"})
+
+    console.log(await link.count());
+
+    await page.locator("//p[text()='Close']").click()
+
+    console.log(await link.count());
+
+    await page.locator("#restart-ad").click()
+
+
+    await page.locator("//p[text()='Close']").waitFor({state:"visible"});
+
+    console.log(await link.count());
+
+    
+
+    //await link.click({force:true,timeout:5000});
+
+
+   // await page.waitForTimeout(2_000)
+    //await page.pause();
+})
