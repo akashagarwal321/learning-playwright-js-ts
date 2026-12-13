@@ -26,7 +26,7 @@ test("select dropdowns",async({page})=>{
     await dropdown.selectOption({index:3});
 
 
-    await page.pause();
+    //await page.pause();
 })
 
 
@@ -48,5 +48,5 @@ test("multiselect", async ({page})=>{
 
     await expect(dropdown.locator("option:checked")).toHaveText(["Volvo","Audi"])
 
-    await page.pause();
-})
+    //await page.pause();
+}) 
