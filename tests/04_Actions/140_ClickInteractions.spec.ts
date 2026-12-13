@@ -97,18 +97,8 @@ test("force clicks", async ({page}) => {
 
     console.log(await link.count());
 
-    await page.locator("#restart-ad").click()
-
-
-    await page.locator("//p[text()='Close']").waitFor({state:"visible"});
-
-    console.log(await link.count());
-
     
 
     //await link.click({force:true,timeout:5000});
 
-
-   // await page.waitForTimeout(2_000)
-    //await page.pause();
 })
