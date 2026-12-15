@@ -1,8 +1,8 @@
 import {test,expect} from "@playwright/test";
 
-
 test.use({testIdAttribute:"data-test"})
 test("assertions",async ({page})=>{
+
 
     await page.goto("https://www.saucedemo.com");
 
