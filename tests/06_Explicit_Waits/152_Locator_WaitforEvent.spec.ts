@@ -1,5 +1,9 @@
 import { test,expect } from "@playwright/test";
 
+
+test.use({launchOptions:{slowMo:1_000}})
+
+
 test("testing wait for event - popup handling",async ({page})=>{
 
     await page.goto("https://the-internet.herokuapp.com/windows");
@@ -38,5 +42,36 @@ test("wait for event - download", async ({page})=>{
     await download.saveAs("c:/temp/test.txt");
 
    // await page.pause();
+
+})
+
+
+test("File upload - setinputfiles",async({page})=>{
+
+    await page.goto("https://the-internet.herokuapp.com/upload");
+
+    await page.locator("#file-upload").setInputFiles("C:/Temp/test.txt");
+
+    await page.locator("#file-submit").click();
+    
+    await expect(page.locator("#uploaded-files")).toHaveText(/test.txt/);
+
+})
+
+
+
+test("File upload - fileChooser",async({page})=>{
+
+    await page.goto("https://the-internet.herokuapp.com/upload");
+
+    const uploadPromise = page.waitForEvent("filechooser");
+
+    await page.locator("#file-upload").click();
+
+    (await uploadPromise).setFiles("C:/Temp/test.txt");
+
+    await page.locator("#file-submit").click();
+    
+    await expect(page.locator("#uploaded-files")).toHaveText(/test.txt/);
 
 })
