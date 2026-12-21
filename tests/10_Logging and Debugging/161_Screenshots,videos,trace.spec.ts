@@ -7,6 +7,9 @@ test("taking screenshots", async ({page}) => {
 
     await page.goto("https://saucedemo.com");
 
+    //listener for Browser
+    page.on("console",(message)=>console.log(`Message Type`,message.type(),'Message text', message.text()))
+
     const username = page.getByRole("textbox",{name:"Username"});
     const password = page.getByRole("textbox",{name:"Password"});
     const login = page.getByRole("button",{name:"Login"});
@@ -15,17 +18,17 @@ test("taking screenshots", async ({page}) => {
     //take full page screenshot
 
     await page.screenshot({
-        path:"./tests/10_Screenshots, videos and Trace/saucedemo_loginpage.jpeg",
+        path:"./tests/10_Logging and Debugging/saucedemo_loginpage.jpeg",
         fullPage:true
     });
 
     await page.screenshot({
-        path:"./tests/10_Screenshots, videos and Trace/saucedemo_loginpage_masked.jpeg",
+        path:"./tests/10_Logging and Debugging/saucedemo_loginpage_masked.jpeg",
         fullPage:true,
         mask:[
             username,password
         ],
-        maskColor:"#FAEBD7"
+        maskColor:"#c67b18"
     });
 
 
